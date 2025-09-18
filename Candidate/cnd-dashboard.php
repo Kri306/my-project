@@ -1,0 +1,164 @@
+<?php
+
+require('connection.inc.php');
+require('function.inc.php');
+?>
+<!DOCTYPE html>
+<html lang="zxx">
+<head>
+    <title>Campus Recruitment Management System-User Dashboard</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        .loader {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #F5F8FA;
+            z-index: 9998;
+            text-align: center;
+        }
+
+        .plane-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+        }
+    </style>
+</head>
+<body class="light">
+<!-- Pre loader -->
+<div id="loader" class="loader">
+    <div class="plane-container">
+        <div class="preloader-wrapper small active">
+            <div class="spinner-layer spinner-blue">
+                <div class="circle-clipper left">
+                    <div class="circle"></div>
+                </div><div class="gap-patch">
+                <div class="circle"></div>
+            </div><div class="circle-clipper right">
+                <div class="circle"></div>
+            </div>
+            </div>
+
+            <div class="spinner-layer spinner-red">
+                <div class="circle-clipper left">
+                    <div class="circle"></div>
+                </div><div class="gap-patch">
+                <div class="circle"></div>
+            </div><div class="circle-clipper right">
+                <div class="circle"></div>
+            </div>
+            </div>
+
+            <div class="spinner-layer spinner-yellow">
+                <div class="circle-clipper left">
+                    <div class="circle"></div>
+                </div><div class="gap-patch">
+                <div class="circle"></div>
+            </div><div class="circle-clipper right">
+                <div class="circle"></div>
+            </div>
+            </div>
+
+            <div class="spinner-layer spinner-green">
+                <div class="circle-clipper left">
+                    <div class="circle"></div>
+                </div><div class="gap-patch">
+                <div class="circle"></div>
+            </div><div class="circle-clipper right">
+                <div class="circle"></div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="app">
+<?php include_once('cnd-sidebar.php');?>
+
+<div class="page has-sidebar-left">
+   
+    <?php include_once('cnd-header.php');?>
+
+    <div class="container-fluid animatedParent animateOnce my-3">
+        <div class="animated fadeInUpShort">
+            <div class="card">
+                <div class="card-header white">
+                    <h6>Dashboard </h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="lightSlider" data-item="5" data-item-xl="4" data-item-md="2" data-item-sm="1" data-pause="7000" data-pager="false" data-auto="true"
+                         data-loop="true">
+                        <div class="p-5 bg-primary text-white">
+                        <?php
+                $uid=$_SESSION['USER_ID'];     
+                
+ $query1=mysqli_query($con,"SELECT app_id 
+ FROM tbl_apply 
+ WHERE cn_id='$uid' AND DATE(app_date) = CURDATE();
+ ");
+ $count_today_appjob=mysqli_num_rows($query1);      
+?>
+                            <h5 class="font-weight-normal s-14">Today's Applied Jobs</h5>
+                            <span class="s-48 font-weight-lighter text-primary"><?php echo $count_today_appjob;?></span>
+                            
+                        </div>
+                        <div class="p-5">
+                        <?php
+                        $query2=mysqli_query($con,"SELECT app_id 
+                        FROM tbl_apply 
+                        WHERE cn_id='$uid' AND DATE(app_date) = DATE_SUB(DATE(NOW()), INTERVAL 1 DAY);                        
+                        ");
+                        $count_day_apply=mysqli_num_rows($query2);
+                        ?>
+                            <h5 class="font-weight-normal s-14">Yesterday Applied Jobs</h5>
+                            <span class="s-48 font-weight-lighter light-green-text"><?php echo  $count_day_apply;?></span>
+                            
+                        </div>
+                        <div class="p-5 light">
+                            <?php
+$query3=mysqli_query($con,"SELECT app_id 
+FROM tbl_apply 
+WHERE cn_id='$uid' AND DATE(app_date) >= DATE_SUB(DATE(NOW()), INTERVAL 7 DAY);
+");
+$count_sevenday_appjob=mysqli_num_rows($query3);
+ ?> 
+                            
+                            <h5 class="font-weight-normal s-14">Last 7 Days Applied Jobs</h5>
+                            <span class="s-48 font-weight-lighter text-primary"><?php echo $count_sevenday_appjob?></span>
+                           
+                        </div>
+                        <div class="p-5">
+                            <?php
+                            $query4=mysqli_query($con,"select app_id from tbl_apply where cn_id='$uid'");
+                            $count_total_appjob=mysqli_num_rows($query4);?>
+                            <h5 class="font-weight-normal s-14">Total Applied Jobs</h5>
+                            <span class="s-48 font-weight-lighter amber-text"><?php echo $count_total_appjob?></span>
+                            
+                        </div>
+                        <div class="p-5 light"><?php
+                        $query5=mysqli_query($con,"select v_id from tbl_vacancy");
+$count_total_vacancy=mysqli_num_rows($query5);
+ ?>
+                            <h5 class="font-weight-normal s-14">Total Vacancy</h5>
+                            <span class="s-48 font-weight-lighter text-indigo"><?php echo $count_total_vacancy?></span>
+                            
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+         
+        </div>
+    </div>
+</div>
+
+<div class="control-sidebar-bg shadow white fixed"></div>
+</div>
+<!--/#app -->
+<script src="assets/js/app.js"></script>
+</body>
+</html>
+
